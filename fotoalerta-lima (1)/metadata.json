@@ -1,0 +1,6 @@
+{
+  "name": "FotoAlerta Lima",
+  "description": "Alertas comunitarias por voz y mapa en tiempo real de cámaras de fotopapeletas y operativos en Lima y Callao.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

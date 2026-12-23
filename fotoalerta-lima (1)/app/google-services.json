@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "72176785162",
+    "project_id": "gen-lang-client-0158447097",
+    "storage_bucket": "gen-lang-client-0158447097.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:72176785162:android:e44387ebe7c4e9ccf20cf3",
+        "android_client_info": {
+          "package_name": "com.aistudio.fotoalerta.limaqx"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "72176785162-le1r9734e9mh0f5mqfk37anltvsl7mdq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.fotoalerta.limaqx",
+            "certificate_hash": "ae753456e3a4a285929d03d1b27229c49a623093"
+          }
+        },
+        {
+          "client_id": "72176785162-0pev9edf7jf8unj1p69o980ds3eanl8u.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDb8ax8TLA_-5f0ZnWK335x_nksHU5R4s4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "72176785162-0pev9edf7jf8unj1p69o980ds3eanl8u.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

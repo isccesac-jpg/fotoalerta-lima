@@ -1,0 +1,328 @@
+{
+  "entities": {
+    "CameraReport": {
+      "title": "CameraReport",
+      "description": "Community or official admin speed camera or traffic operative report in Lima and Callao. Clients must write FieldValue.serverTimestamp() for createdAt and updatedAt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID of the reporter."
+        },
+        "region": {
+          "type": "string",
+          "enum": ["lima_callao"],
+          "description": "Geographic filter key for Lima and Callao."
+        },
+        "lat": {
+          "type": "number",
+          "description": "Latitude within -12.30 to -11.75."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Longitude within -77.20 to -76.80."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "FIXED",
+            "MOBILE",
+            "OPERATIVE",
+            "POTHOLE",
+            "ACCIDENT",
+            "POLICE_CHECK",
+            "ROAD_CLOSURE",
+            "TRAFFIC_JAM"
+          ],
+          "description": "Camera, ATU operative, or road hazard type."
+        },
+        "reference": {
+          "type": "string",
+          "description": "Short reference label for the point."
+        },
+        "confirmations": {
+          "type": "integer",
+          "description": "Number of 'Sigue ahí' votes."
+        },
+        "denials": {
+          "type": "integer",
+          "description": "Number of 'Ya no está' votes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last report or vote server timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "region",
+        "lat",
+        "lng",
+        "type",
+        "reference",
+        "confirmations",
+        "denials",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CameraVote": {
+      "title": "CameraVote",
+      "description": "Per-user vote record preventing duplicate votes on the same camera.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Voter UID."
+        },
+        "cameraId": {
+          "type": "string",
+          "description": "Target camera document ID."
+        },
+        "voteType": {
+          "type": "string",
+          "enum": ["confirm", "deny"],
+          "description": "Vote direction."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Vote server timestamp."
+        }
+      },
+      "required": ["userId", "cameraId", "voteType", "createdAt"]
+    },
+    "DailyReportStat": {
+      "title": "DailyReportStat",
+      "description": "Per-user daily report counter enforcing max 10 reports per day.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "YYYY-MM-DD local date key."
+        },
+        "reportCount": {
+          "type": "integer",
+          "description": "Reports submitted on this date (1..10)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": ["userId", "dateKey", "reportCount", "updatedAt"]
+    },
+    "UserTrial": {
+      "title": "UserTrial",
+      "description": "Immutable per-user free trial start timestamp written once via FieldValue.serverTimestamp().",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "trialStartedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable trial start server timestamp."
+        }
+      },
+      "required": ["userId", "trialStartedAt"]
+    },
+    "DriverLicense": {
+      "title": "DriverLicense",
+      "description": "Admin-managed Hotmart or direct subscription license tied to a driver's verified Google email.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Lowercase driver Google account email."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether license is currently active."
+        },
+        "planName": {
+          "type": "string",
+          "description": "Human-readable plan label (e.g. Mensual, Anual)."
+        },
+        "lifetime": {
+          "type": "boolean",
+          "description": "Whether access has no expiration date."
+        },
+        "expiresAtMillis": {
+          "type": "integer",
+          "description": "UTC epoch millis when license expires (0 if lifetime)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Hotmart transaction ID or payment note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "email",
+        "active",
+        "planName",
+        "lifetime",
+        "expiresAtMillis",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Public zero-cost launch configuration (trial rules, Yape info, WhatsApp support, email webhook, OTA APK version).",
+      "type": "object",
+      "properties": {
+        "paywallEnabled": {
+          "type": "boolean",
+          "description": "Enables free trial + license gate for non-admin drivers."
+        },
+        "trialDays": {
+          "type": "integer",
+          "description": "Free trial length in days (0..90)."
+        },
+        "hideExampleSeeds": {
+          "type": "boolean",
+          "description": "Hides the 5 seed example pins globally once real cameras are published."
+        },
+        "latestVersionCode": {
+          "type": "integer",
+          "description": "Latest published APK versionCode for OTA update banner."
+        },
+        "latestVersionName": {
+          "type": "string",
+          "description": "Human-readable latest APK version string."
+        },
+        "updateUrl": {
+          "type": "string",
+          "description": "Download link for updated APK."
+        },
+        "yapePhone": {
+          "type": "string",
+          "description": "Yape phone number or instructions shown on license gate."
+        },
+        "supportWhatsAppUrl": {
+          "type": "string",
+          "description": "WhatsApp support and Yape receipt link."
+        },
+        "emailWebhookUrl": {
+          "type": "string",
+          "description": "Optional free Google Apps Script or webhook URL for instant owner email notifications."
+        },
+        "promoPriceLabel": {
+          "type": "string",
+          "description": "Promotional price label shown on the Yape subscription gate."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "paywallEnabled",
+        "trialDays",
+        "hideExampleSeeds",
+        "latestVersionCode",
+        "latestVersionName",
+        "updateUrl",
+        "yapePhone",
+        "supportWhatsAppUrl",
+        "emailWebhookUrl",
+        "promoPriceLabel",
+        "updatedAt"
+      ]
+    },
+    "DriverEvent": {
+      "title": "DriverEvent",
+      "description": "Audit notification event logged when a driver signs in or reports a Yape payment.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Driver Firebase UID."
+        },
+        "email": {
+          "type": "string",
+          "description": "Driver Google email address."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Driver display name."
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["DRIVER_LOGIN", "YAPE_PAYMENT_REPORTED"],
+          "description": "Event category."
+        },
+        "details": {
+          "type": "string",
+          "description": "Extra context such as Yape operation number or plan requested."
+        },
+        "handled": {
+          "type": "boolean",
+          "description": "Whether the owner has reviewed/activated this event."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Event server timestamp."
+        }
+      },
+      "required": ["userId", "email", "displayName", "eventType", "details", "handled", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/cameras/{cameraId}": {
+      "schema": { "$ref": "#/entities/CameraReport" },
+      "description": "Community and official admin cameras and traffic operatives in Lima and Callao."
+    },
+    "/users/{userId}/votes/{cameraId}": {
+      "schema": { "$ref": "#/entities/CameraVote" },
+      "description": "Votes cast by a user on specific cameras."
+    },
+    "/users/{userId}/dailyStats/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyReportStat" },
+      "description": "Daily anti-abuse report count for a user."
+    },
+    "/users/{userId}/account/{docId}": {
+      "schema": { "$ref": "#/entities/UserTrial" },
+      "description": "Immutable per-user free trial start timestamp."
+    },
+    "/licenses/{licenseId}": {
+      "schema": { "$ref": "#/entities/DriverLicense" },
+      "description": "Admin-managed buyer licenses keyed by email hash."
+    },
+    "/appConfig/{docId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Public zero-cost launch configuration document ('public')."
+    },
+    "/driverEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/DriverEvent" },
+      "description": "Driver login and Yape payment notifications readable only by the verified admin."
+    }
+  }
+}

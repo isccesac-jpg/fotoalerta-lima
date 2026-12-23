@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">FotoAlerta Lima</string>
+    <string name="welcome_title">Conducción segura en Lima</string>
+    <string name="welcome_subtitle">Ayuda comunitaria de fotopapeletas</string>
+    <string name="welcome_body">FotoAlerta Lima es una herramienta comunitaria para prevenir papeletas. Respeta siempre los límites de velocidad y las normas de tránsito. No manipules el celular mientras conduces: usa los avisos por voz y los botones de notificación.</string>
+    <string name="welcome_accept">Entendido</string>
+    <string name="auth_title">Conecta tu cuenta</string>
+    <string name="auth_subtitle">Inicia sesión con Google para ver y reportar cámaras de Lima y Callao en tiempo real junto a otros conductores.</string>
+    <string name="auth_google_button">Iniciar sesión con Google</string>
+    <string name="start_driving">Iniciar conducción</string>
+    <string name="stop_driving">Detener</string>
+    <string name="report_camera">Reportar cámara</string>
+    <string name="center_map">Centrar</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="work_mode_title">Modo Trabajo (inDrive)</string>
+    <string name="notif_channel_name">Alertas de conducción</string>
+    <string name="notif_channel_desc">Notificación permanente para alertas por voz y reportes rápidos sobre inDrive</string>
+    <string name="notif_ongoing_title">FotoAlerta activa – avisando de cámaras</string>
+    <string name="notif_ongoing_text">GPS activo en segundo plano. Usa los botones para reportar sin salir de inDrive.</string>
+    <string name="action_camera_here">Cámara aquí</string>
+    <string name="action_operative_here">Operativo ATU aquí</string>
+    <string name="action_pothole_here">Bache aquí</string>
+    <string name="action_camera_ahead">Cámara a 200 m adelante</string>
+</resources>

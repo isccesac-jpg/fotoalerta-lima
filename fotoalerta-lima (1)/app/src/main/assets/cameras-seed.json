@@ -1,0 +1,52 @@
+[
+  {
+    "id": "seed_ejemplo_1",
+    "lat": -12.0875,
+    "lng": -77.0045,
+    "type": "FIXED",
+    "reference": "EJEMPLO 1 - Zona prueba Javier Prado (no es ubicación oficial)",
+    "confirmations": 3,
+    "denials": 0,
+    "isExample": true
+  },
+  {
+    "id": "seed_ejemplo_2",
+    "lat": -12.1190,
+    "lng": -77.0290,
+    "type": "FIXED",
+    "reference": "EJEMPLO 2 - Zona prueba Miraflores / Arequipa (no es ubicación oficial)",
+    "confirmations": 2,
+    "denials": 0,
+    "isExample": true
+  },
+  {
+    "id": "seed_ejemplo_3",
+    "lat": -12.0555,
+    "lng": -77.0815,
+    "type": "FIXED",
+    "reference": "EJEMPLO 3 - Zona prueba San Miguel / La Marina (no es ubicación oficial)",
+    "confirmations": 4,
+    "denials": 0,
+    "isExample": true
+  },
+  {
+    "id": "seed_ejemplo_4",
+    "lat": -12.0365,
+    "lng": -77.1180,
+    "type": "MOBILE",
+    "reference": "EJEMPLO 4 - Zona prueba Callao / Faucett (no es ubicación oficial)",
+    "confirmations": 2,
+    "denials": 0,
+    "isExample": true
+  },
+  {
+    "id": "seed_ejemplo_5",
+    "lat": -12.1485,
+    "lng": -77.0185,
+    "type": "OPERATIVE",
+    "reference": "EJEMPLO 5 - Zona prueba Barranco / Costa Verde (no es ubicación oficial)",
+    "confirmations": 1,
+    "denials": 0,
+    "isExample": true
+  }
+]
